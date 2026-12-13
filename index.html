@@ -14,23 +14,47 @@
   <!-- Skip navigation link for accessibility -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Academic Deliverables Toolbar -->
-  <aside class="activity-toolbar" aria-label="Activity Toolbar">
-    <div class="activity-toolbar-inner">
-      <div class="activity-info">
-        <span class="activity-tag">IT 631</span>
-        <span>Hazel Jane Cabanting · BSIT-3B (2024-01402)</span>
+  <!-- Login Screen -->
+  <section class="login-screen" id="login-screen" aria-labelledby="login-title">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-monogram" aria-hidden="true">DSSC</div>
+        <div>
+          <p class="login-eyebrow">Student Portal</p>
+          <h1 id="login-title">Welcome back</h1>
+        </div>
       </div>
-      <div class="activity-actions">
-        <button type="button" id="btn-open-wireframe" class="btn-tool" aria-haspopup="dialog">Wireframe</button>
-        <button type="button" id="btn-open-exit-ticket" class="btn-tool" aria-haspopup="dialog">Exit Ticket</button>
-        <button type="button" id="btn-open-rubric" class="btn-tool" aria-haspopup="dialog">Rubric</button>
-        <button type="button" id="btn-toggle-mobile-sim" class="btn-tool">Mobile (360px)</button>
-        <a href="IT631_Lab1_Cabanting_HazelJane.zip" download="IT631_Lab1_Cabanting_HazelJane.zip"
-          class="btn-tool btn-tool-accent">Download ZIP</a>
+
+      <p class="login-description">Sign in to access your DSSC student services dashboard.</p>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="login-field">
+          <label for="login-email">DSSC Email</label>
+          <input id="login-email" name="email" type="email" autocomplete="username"
+            placeholder="student@dssc.edu.ph" required />
+        </div>
+        <div class="login-field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password"
+            placeholder="Enter your password" required />
+        </div>
+        <div class="login-options">
+          <label class="remember-option">
+            <input id="remember-login" type="checkbox" />
+            <span>Remember me</span>
+          </label>
+        </div>
+        <p id="login-error" class="login-error" role="alert"></p>
+        <button type="submit" class="login-submit">Sign in</button>
+      </form>
+
+      <div class="login-demo">
+        <strong>Demo account</strong>
+        <span>student@dssc.edu.ph</span>
+        <span>Password: student123</span>
       </div>
     </div>
-  </aside>
+  </section>
 
   <!-- Mobile Top Bar (< 768px) -->
   <div class="mobile-top-bar" aria-label="Mobile Navigation Header">
@@ -155,6 +179,9 @@
           <button type="button" id="theme-toggle" class="theme-toggle sidebar-theme-btn" aria-label="Toggle dark mode">
             <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
             <span class="theme-toggle-label">Dark Mode</span>
+          </button>
+          <button type="button" id="logout-button" class="logout-button" aria-label="Sign out">
+            Sign out
           </button>
         </div>
       </div>
@@ -657,7 +684,8 @@
             individuals relying on assistive navigation. Without a distinct focus cue, sighted students navigating via
             the Tab key cannot perceive their current position on the page, leading to disorientation and form
             abandonment. In this project, we implemented a dedicated :focus-visible rule that renders a high-contrast
-            2px solid amber ring with a 2px offset (outline: 2px solid var(--color-accent); outline-offset: 2px;), ensuring
+            2px solid amber ring with a 2px offset (outline: 2px solid var(--color-accent); outline-offset: 2px;),
+            ensuring
             undeniable visibility on active elements without disrupting mouse users.</p>
         </div>
       </div>

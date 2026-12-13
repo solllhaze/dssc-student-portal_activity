@@ -7,6 +7,75 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
+  // Login / Authentication State
+  // --------------------------------------------------------------------------
+  const loginScreen = document.getElementById('login-screen');
+  const loginForm = document.getElementById('login-form');
+  const loginEmail = document.getElementById('login-email');
+  const loginPassword = document.getElementById('login-password');
+  const loginError = document.getElementById('login-error');
+  const rememberLogin = document.getElementById('remember-login');
+  const logoutButton = document.getElementById('logout-button');
+  const DEMO_EMAIL = 'student@dssc.edu.ph';
+  const DEMO_PASSWORD = 'student123';
+
+  function setAuthenticated(isAuthenticated) {
+    document.body.classList.toggle('is-authenticated', isAuthenticated);
+    if (loginScreen) loginScreen.setAttribute('aria-hidden', String(!isAuthenticated ? false : true));
+  }
+
+  const savedSession = localStorage.getItem('dssc-session') || sessionStorage.getItem('dssc-session');
+  setAuthenticated(savedSession === DEMO_EMAIL);
+
+  if (loginForm) {
+    loginForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const email = loginEmail.value.trim().toLowerCase();
+      const password = loginPassword.value;
+
+      loginEmail.classList.remove('is-invalid');
+      loginPassword.classList.remove('is-invalid');
+      loginError.textContent = '';
+
+      if (!email || !password) {
+        loginError.textContent = 'Enter both your email and password.';
+        if (!email) loginEmail.classList.add('is-invalid');
+        else loginPassword.classList.add('is-invalid');
+        return;
+      }
+
+      if (email !== DEMO_EMAIL || password !== DEMO_PASSWORD) {
+        loginError.textContent = 'Invalid email or password. Use the demo account below.';
+        loginEmail.classList.add('is-invalid');
+        loginPassword.classList.add('is-invalid');
+        loginPassword.select();
+        return;
+      }
+
+      if (rememberLogin.checked) {
+        localStorage.setItem('dssc-session', email);
+        sessionStorage.removeItem('dssc-session');
+      } else {
+        sessionStorage.setItem('dssc-session', email);
+        localStorage.removeItem('dssc-session');
+      }
+
+      setAuthenticated(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  if (logoutButton) {
+    logoutButton.addEventListener('click', () => {
+      localStorage.removeItem('dssc-session');
+      sessionStorage.removeItem('dssc-session');
+      setAuthenticated(false);
+      if (loginForm) loginForm.reset();
+      if (loginEmail) loginEmail.focus();
+    });
+  }
+
+  // --------------------------------------------------------------------------
   // 0. Theme Switcher — Dark (navy) / Light mode with localStorage persistence
   // --------------------------------------------------------------------------
   const themeToggleBtns = document.querySelectorAll('.theme-toggle');
